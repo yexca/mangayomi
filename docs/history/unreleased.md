@@ -12,6 +12,12 @@
 
 ## Security
 
-- The server builds with Go 1.27.4, which carries the standard library fix
+- The server builds with Go 1.27.5, which carries the standard library fixes
   for an HTTP/1 server crash in `net/http`
-  ([GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859)).
+  ([GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859)), excessive memory use
+  when decoding JSON
+  ([GO-2026-7038](https://pkg.go.dev/vuln/GO-2026-7038)), and CPU and
+  connection-pooling issues in the `net/http` client
+  ([GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049),
+  [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051),
+  [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)).
