@@ -7,7 +7,7 @@
 # .nvmrc; upgrade those toolchains by hand. Dependabot refreshes Alpine.
 
 # ---- frontend ----
-FROM --platform=$BUILDPLATFORM node:24.22.1-alpine@sha256:6a1c190e17215d844926b0677f4bf87273ff7d5e54db06d3b5b5863ab0b09a3d AS web
+FROM --platform=$BUILDPLATFORM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS web
 WORKDIR /src
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
