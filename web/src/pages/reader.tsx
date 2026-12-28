@@ -38,7 +38,7 @@ import { errorMessage } from "@/lib/format"
 import { buildSpreads } from "@/lib/spreads"
 import { cn } from "@/lib/utils"
 
-/** Keys that turn pages wherever the focus is in the reader. */
+/** Keys that turn pages wherever the focus is in the reader, except that Space presses a focused button. */
 const TURN_KEYS = ["ArrowLeft", "ArrowRight", "PageDown", "PageUp", " "]
 
 export function ReaderPage() {
@@ -176,6 +176,7 @@ function Reader({ work, dims, initialPage }: { work: WorkDetail; dims: PageDim[]
       // the capture phase, so settingsOpen is already false. Only Escape is checked, since
       // onSliderKeyDown also prevents the default of the page-turning keys.
       if (e.key === "Escape" && e.defaultPrevented) return
+      if (e.key === " " && e.target instanceof Element && e.target.closest("button")) return
       const handlers: Record<string, () => void> = {
         ArrowLeft: left,
         ArrowRight: right,
@@ -354,16 +355,19 @@ function Reader({ work, dims, initialPage }: { work: WorkDetail; dims: PageDim[]
             </BarButton>
             <Slider
               className="flex-1 py-3 [&_[data-slot=slider-range]]:bg-white [&_[data-slot=slider-track]]:bg-white/25"
-              min={0}
-              max={Math.max(count - 1, 1)}
+              aria-label={t("reader.pageSlider")}
+              aria-valuetext={t("reader.pagePosition", { pages: indicator, total: count })}
+              // Counts from 1, so assistive technology gets the page number on screen.
+              min={1}
+              max={Math.max(count, 2)}
               step={1}
               disabled={count <= 1}
               inverted={rtl}
-              value={[page]}
+              value={[page + 1]}
               onKeyDownCapture={onSliderKeyDown}
               onValueChange={([v]) => {
                 setEnded(false)
-                setPage(v)
+                setPage(v - 1)
               }}
             />
             <BarButton
@@ -411,6 +415,8 @@ function BarButton({
       aria-label={label}
       title={label}
       disabled={disabled}
+      // A mouse click leaves the focus where it is, so Space still turns the page afterwards.
+      onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       className="text-white hover:bg-white/10 hover:text-white disabled:opacity-30 dark:hover:bg-white/10"
     >

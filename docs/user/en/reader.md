@@ -19,8 +19,9 @@ reader opens full screen on a black background and resumes where you stopped.
 | `Page Up` | Previous | Previous |
 
 Tap the middle of the screen to show or hide the controls. `Esc` or the back
-button leaves the reader. Swipes are ignored while the page is zoomed with two
-fingers, so you can pan.
+button leaves the reader. When a button has keyboard focus, `Space` presses it
+instead of turning the page. Swipes are ignored while the page is zoomed with
+two fingers, so you can pan.
 
 ## Controls
 

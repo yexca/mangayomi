@@ -157,7 +157,9 @@
     "nextWorkShort": "Next work",
     "backToDetails": "Back to details",
     "startOver": "Start over",
-    "pageLoadFailed": "Page failed to load"
+    "pageLoadFailed": "Page failed to load",
+    "pageSlider": "Page",
+    "pagePosition": "{{pages}} of {{total}}"
   },
   "settings": {
     "title": "Settings",

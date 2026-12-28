@@ -17,6 +17,10 @@
 - The `←`, `→`, `Page Up`, and `Page Down` keys turn exactly one page or pair in the
   documented direction while the reader's page slider has focus, which it keeps
   after a click or drag. The slider also ignores browser shortcuts such as `Alt+←`.
+- `Space` presses the reader button that has keyboard focus instead of turning the
+  page.
+- Screen readers announce the reader's page slider by name, with the page numbers
+  shown on screen.
 
 ## Security
 
