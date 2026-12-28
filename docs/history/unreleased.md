@@ -10,6 +10,11 @@
   at most five pages cached after you leave them, which reduces work and
   refetching on large libraries.
 
+## Fixed
+
+- Pressing `Esc` while the reader settings are open closes only the settings
+  instead of also leaving the reader.
+
 ## Security
 
 - The server builds with Go 1.27.5, which carries the standard library fixes

@@ -159,6 +159,10 @@ function Reader({ work, dims, initialPage }: { work: WorkDetail; dims: PageDim[]
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (settingsOpen || e.altKey || e.ctrlKey || e.metaKey) return
+      // An Escape that closes the settings sheet still gets here: the sheet handles it in
+      // the capture phase, so settingsOpen is already false. Only Escape is checked, since
+      // the page slider also prevents the default of the page-turning keys.
+      if (e.key === "Escape" && e.defaultPrevented) return
       const handlers: Record<string, () => void> = {
         ArrowLeft: left,
         ArrowRight: right,
