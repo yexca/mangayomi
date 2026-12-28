@@ -14,6 +14,9 @@
 
 - Pressing `Esc` while the reader settings are open closes only the settings
   instead of also leaving the reader.
+- The `←`, `→`, `Page Up`, and `Page Down` keys turn exactly one page or pair in the
+  documented direction while the reader's page slider has focus, which it keeps
+  after a click or drag. The slider also ignores browser shortcuts such as `Alt+←`.
 
 ## Security
 

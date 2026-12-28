@@ -11,7 +11,17 @@ import {
   RotateCcwIcon,
   Settings2Icon,
 } from "lucide-react"
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode, type TouchEvent } from "react"
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  type TouchEvent,
+} from "react"
 import { useTranslation } from "react-i18next"
 import { useLocation, useNavigate, useParams, useSearchParams } from "react-router"
 
@@ -27,6 +37,9 @@ import { api, pageUrl, type PageDim, type ReadingDirection, type WorkDetail } fr
 import { errorMessage } from "@/lib/format"
 import { buildSpreads } from "@/lib/spreads"
 import { cn } from "@/lib/utils"
+
+/** Keys that turn pages wherever the focus is in the reader. */
+const TURN_KEYS = ["ArrowLeft", "ArrowRight", "PageDown", "PageUp", " "]
 
 export function ReaderPage() {
   const { t } = useTranslation()
@@ -161,7 +174,7 @@ function Reader({ work, dims, initialPage }: { work: WorkDetail; dims: PageDim[]
       if (settingsOpen || e.altKey || e.ctrlKey || e.metaKey) return
       // An Escape that closes the settings sheet still gets here: the sheet handles it in
       // the capture phase, so settingsOpen is already false. Only Escape is checked, since
-      // the page slider also prevents the default of the page-turning keys.
+      // onSliderKeyDown also prevents the default of the page-turning keys.
       if (e.key === "Escape" && e.defaultPrevented) return
       const handlers: Record<string, () => void> = {
         ArrowLeft: left,
@@ -180,6 +193,15 @@ function Reader({ work, dims, initialPage }: { work: WorkDetail; dims: PageDim[]
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [left, right, next, prev, exit, settingsOpen])
+
+  // The slider has its own steps for the page-turning keys, which would add to the turn made
+  // by the window listener. It skips events whose default is prevented, and never sees browser
+  // shortcuts such as Alt+Left. Home, End, and the up and down arrows still move the slider.
+  const onSliderKeyDown = (e: ReactKeyboardEvent) => {
+    if (!TURN_KEYS.includes(e.key)) return
+    if (e.altKey || e.ctrlKey || e.metaKey) e.stopPropagation()
+    else e.preventDefault()
+  }
 
   // Width fit scrolls; start each spread at the top.
   const stage = useRef<HTMLDivElement>(null)
@@ -338,6 +360,7 @@ function Reader({ work, dims, initialPage }: { work: WorkDetail; dims: PageDim[]
               disabled={count <= 1}
               inverted={rtl}
               value={[page]}
+              onKeyDownCapture={onSliderKeyDown}
               onValueChange={([v]) => {
                 setEnded(false)
                 setPage(v)
